@@ -5,6 +5,8 @@ import {
   Layers, Sparkles, Smartphone, Globe, Boxes,
 } from "lucide-react";
 import profilePhoto from "./Profile Photo.jpeg";
+import yesVideo from "./src/yes-26-demo.mp4";
+import focuffsVideo from "./src/Focuffs.mp4";
 
 /* ==========================================================================
    1) EDIT YOUR CONTENT HERE  (you should not need to touch anything below)
@@ -116,10 +118,11 @@ const PROJECTS = [
     group: "Side Project",
     title: "YES! 26 Volunteer",
     tags: ["Visual Design", "In Progress"],
-    summary: "Designed a visually experimental interface using fragmented layouts, layered imagery, and bold color contrasts. Focused on UI composition, typography, and visual hierarchy to create a dynamic, glitch-inspired aesthetic. This project emphasizes visual design rather than UX development. (Still in progress)",
+    summary: "Designed a visually experimental interface using fragmented layouts, layered imagery, and bold color contrasts. Focused on UI composition, typography, and visual hierarchy to create a dynamic, glitch-inspired aesthetic. This project emphasizes visual design rather than UX development.",
     colors: ["#fda4af", "#c084fc", "#facc15", "#fb7185"],
     icon: "sparkles",
     image: "",
+    video: yesVideo,
     inProgress: true,
   },
   {
@@ -127,10 +130,11 @@ const PROJECTS = [
     group: "Side Project",
     title: "Product Design - Focuffs",
     tags: ["Product Design", "In Progress"],
-    summary: "(Still in progress)",
+    summary: " Update later",
     colors: ["#a7f3d0", "#67e8f9", "#c4b5fd", "#d9f99d"],
     icon: "boxes",
     image: "",
+    video: focuffsVideo,
     inProgress: true,
   },
 ];
@@ -883,11 +887,18 @@ export default function Portfolio() {
               <p className={`mt-2 max-w-3xl text-sm leading-relaxed ${T.muted}`}>{PROJECT_GROUP_DESCRIPTIONS[group]}</p>
               <div className="mt-5 grid items-stretch gap-6 md:grid-cols-3">
                 {PROJECTS.filter((p) => p.group === group).map((p, i) => (
-                  <Reveal key={p.id} delay={i * 100} className="h-full">
+                  <Reveal key={p.id} delay={i * 100} className="relative h-full hover:z-30">
                     <article className={`group relative flex h-full flex-col rounded-3xl border p-4 backdrop-blur-md transition duration-300 hover:-translate-y-1 ${T.glass}`}>
                       <div className="relative flex h-44 items-center justify-center overflow-hidden rounded-2xl"
-                        style={p.image ? { backgroundImage: `url(${p.image})`, backgroundSize: "cover", backgroundPosition: "center" } : meshStyle(p.colors)}>
-                        {!p.image && <Icon name={p.icon} className="h-12 w-12 text-white/80 drop-shadow transition duration-500 group-hover:scale-110" />}
+                        style={p.image || p.video ? undefined : meshStyle(p.colors)}>
+                        {p.video ? (
+                          <video src={p.video} autoPlay loop muted playsInline preload="auto"
+                            className="absolute inset-0 h-full w-full object-cover" />
+                        ) : p.image ? (
+                          <img src={p.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                        ) : (
+                          <Icon name={p.icon} className="h-12 w-12 text-white/80 drop-shadow transition duration-500 group-hover:scale-110" />
+                        )}
                       </div>
                       <div className="mt-4 flex flex-wrap gap-2">
                         {p.tags.map((t) => (
@@ -896,7 +907,8 @@ export default function Portfolio() {
                       </div>
                       <h4 className="font-display mt-3 text-xl font-semibold">{p.title}</h4>
                       <p className={`mt-1 flex-1 text-sm leading-relaxed line-clamp-3 ${T.muted}`}>{p.summary}</p>
-                      <div aria-hidden="true" className="pointer-events-none absolute inset-4 z-10 overflow-y-auto rounded-2xl bg-slate-950/90 p-5 text-sm leading-relaxed text-white opacity-0 shadow-xl transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
+                      <div aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-4 top-[12.5rem] z-20 min-h-[calc(100%-13.5rem)] rounded-2xl border border-white/10 bg-slate-950 p-4 text-sm leading-relaxed text-white opacity-0 shadow-xl transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
                         {p.summary}
                       </div>
                       {p.inProgress ? (
