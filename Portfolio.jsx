@@ -92,7 +92,7 @@ const PROJECTS = [
     group: "Main Project",
     title: "SpeakFlow - AI-Powered Live Transcript Interface for Language Learning",
     tags: ["AI", "Language Learning"],
-    summary: "Description coming soon.",
+    summary: "An AI-powered live transcription interface that turns real-time speech into interactive bilingual transcripts, vocabulary lookups, and study notes for language learners.",
     colors: ["#6ee7b7", "#67e8f9", "#a5b4fc", "#ecfdf5"],
     icon: "sparkles",
     image: "",
@@ -111,8 +111,9 @@ const PROJECTS = [
   },
   {
     id: "joyful-steps",
+    caseStudyRoute: "#/joyful-steps",
     group: "Main Project",
-    title: "Web design - Joyful Steps",
+    title: "Branding Design - Joyful Steps",
     tags: ["UX/UI", "Branding", "Prototype"],
     summary: "This project focuses on designing a centralized platform for Portuguese folklore communities in Canada, enabling users to discover events, purchase tickets, and engage with cultural activities. It also integrates volunteer coordination and communication features to strengthen community participation and connection.",
     colors: ["#fcd4a5", "#f9a8d4", "#c4b5fd", "#fff1e6"],
@@ -150,7 +151,7 @@ const PROJECTS = [
     tags: ["Visual Design", "In Progress"],
     summary: "Designed a visually experimental interface using fragmented layouts, layered imagery, and bold color contrasts. Focused on UI composition, typography, and visual hierarchy to create a dynamic, glitch-inspired aesthetic. This project emphasizes visual design rather than UX development.",
     colors: ["#fda4af", "#c084fc", "#facc15", "#fb7185"],
-    icon: "sparkles",
+    icon: "sparkles",    
     image: "",
     video: yesVideo,
     inProgress: true,
@@ -836,6 +837,8 @@ export default function Portfolio() {
         html{scroll-behavior:smooth}
         .font-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
         .font-display{font-family:'Fraunces',Georgia,serif}
+        .scrollbar-hidden{scrollbar-width:none;-ms-overflow-style:none}
+        .scrollbar-hidden::-webkit-scrollbar{display:none}
         @keyframes fadeIn{from{opacity:0}to{opacity:1}}
         @keyframes popIn{from{opacity:0;transform:translateY(16px) scale(.95)}to{opacity:1;transform:none}}
         .fade-in{animation:fadeIn .25s ease both}
@@ -904,9 +907,28 @@ export default function Portfolio() {
               <h3 className="font-display text-2xl font-semibold">{group}</h3>
               <p className={`mt-2 max-w-3xl text-sm leading-relaxed ${T.muted}`}>{PROJECT_GROUP_DESCRIPTIONS[group]}</p>
               <div className="mt-5 grid items-stretch gap-6 md:grid-cols-3">
-                {PROJECTS.filter((p) => p.group === group).map((p, i) => (
+                {PROJECTS.filter((p) => p.group === group).map((p, i) => {
+                  const CardWrapper = p.caseStudyRoute ? "a" : "div";
+                  const wrapperProps = p.caseStudyRoute
+                    ? { href: p.caseStudyRoute }
+                    : p.inProgress
+                      ? {}
+                      : {
+                          role: "button",
+                          tabIndex: 0,
+                          onClick: () => setProject(p),
+                          onKeyDown: (event) => {
+                            if (event.key === "Enter" || event.key === " ") {
+                              event.preventDefault();
+                              setProject(p);
+                            }
+                          },
+                        };
+
+                  return (
                   <Reveal key={p.id} delay={i * 100} className="relative h-full hover:z-30">
-                    <article className={`group relative flex h-full flex-col rounded-3xl border p-4 backdrop-blur-md transition duration-300 hover:-translate-y-1 ${T.glass}`}>
+                    <CardWrapper {...wrapperProps} className={`group block h-full rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400 ${!p.inProgress ? "cursor-pointer" : ""}`}>
+                    <article className="relative flex flex-col rounded-3xl border border-white/10 bg-[#071124]/80 p-3 pb-6 text-white shadow-[0_8px_40px_rgba(0,10,40,0.45)] backdrop-blur-md transition duration-300 hover:-translate-y-1">
                       <div className="relative flex h-44 items-center justify-center overflow-hidden rounded-2xl"
                         style={p.image || p.video ? undefined : meshStyle(p.colors)}>
                         {p.video ? (
@@ -918,41 +940,66 @@ export default function Portfolio() {
                           <Icon name={p.icon} className="h-12 w-12 text-white/80 drop-shadow transition duration-500 group-hover:scale-110" />
                         )}
                       </div>
-                      <div className="mt-4 max-h-6 overflow-hidden transition-[max-height] duration-300 ease-in-out group-hover:max-h-32 group-focus-within:max-h-32">
-                        <div className="flex flex-nowrap gap-2 group-hover:flex-wrap group-focus-within:flex-wrap">
-                          {p.tags.slice(0, 2).map((t) => (
+                      <div className="mt-4 h-6 overflow-hidden">
+                        <div
+                          className="scrollbar-hidden flex h-6 flex-nowrap gap-2 overflow-x-auto overscroll-x-contain scroll-smooth select-none touch-pan-x cursor-grab active:cursor-grabbing"
+                          style={{ maskImage: "linear-gradient(to right, black 85%, transparent 100%)", WebkitMaskImage: "linear-gradient(to right, black 85%, transparent 100%)" }}
+                          onClick={(event) => event.stopPropagation()}
+                          onWheel={(event) => {
+                            if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+                              event.currentTarget.scrollBy({ left: event.deltaY, behavior: "smooth" });
+                            }
+                          }}
+                          onPointerDown={(event) => {
+                            if (event.pointerType !== "mouse" || event.button !== 0) return;
+                            event.currentTarget.dataset.dragScroll = "true";
+                            event.currentTarget.dataset.dragStartX = String(event.clientX);
+                            event.currentTarget.dataset.dragStartLeft = String(event.currentTarget.scrollLeft);
+                            event.currentTarget.setPointerCapture(event.pointerId);
+                          }}
+                          onPointerMove={(event) => {
+                            const row = event.currentTarget;
+                            if (row.dataset.dragScroll === "true") {
+                              row.scrollLeft = Number(row.dataset.dragStartLeft) - (event.clientX - Number(row.dataset.dragStartX));
+                            }
+                          }}
+                          onPointerUp={(event) => {
+                            const row = event.currentTarget;
+                            row.dataset.dragScroll = "false";
+                            if (row.hasPointerCapture(event.pointerId)) row.releasePointerCapture(event.pointerId);
+                          }}
+                          onPointerCancel={(event) => {
+                            const row = event.currentTarget;
+                            row.dataset.dragScroll = "false";
+                            if (row.hasPointerCapture(event.pointerId)) row.releasePointerCapture(event.pointerId);
+                          }}
+                        >
+                          {p.tags.map((t) => (
                             <span key={t} className={`whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs ${T.chip}`}>{t}</span>
-                          ))}
-                          {p.tags.length > 2 && (
-                            <span className={`whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs group-hover:hidden group-focus-within:hidden ${T.chip}`}>
-                              +{p.tags.length - 2}
-                            </span>
-                          )}
-                          {p.tags.slice(2).map((t) => (
-                            <span key={t} className={`hidden whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs group-hover:inline-flex group-focus-within:inline-flex ${T.chip}`}>{t}</span>
                           ))}
                         </div>
                       </div>
-                      <h4 className="font-display mt-3 h-[3.5rem] text-xl font-semibold line-clamp-2">{p.title}</h4>
-                      <p className={`mt-1 mb-5 flex-1 max-h-[4.875em] overflow-hidden text-sm leading-relaxed line-clamp-3 transition-[max-height] duration-300 ease-in-out group-hover:max-h-[40em] group-hover:line-clamp-none group-focus-within:max-h-[40em] group-focus-within:line-clamp-none ${T.muted}`}>
+                      <h4 className="font-body mt-3 min-h-[3.5rem] text-xl font-semibold line-clamp-2 break-normal">{p.title}</h4>
+                      <p
+                        className="scrollbar-hidden mt-2 h-[5.5rem] shrink-0 overflow-y-auto overscroll-y-contain text-sm leading-relaxed text-slate-200"
+                        style={{ maskImage: "linear-gradient(to bottom, black 82%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, black 82%, transparent 100%)" }}
+                        onClick={(event) => event.stopPropagation()}
+                      >
                         {p.summary}
                       </p>
                       {p.inProgress ? (
-                        <span className="mt-auto py-2.5 text-center text-sm font-semibold opacity-70">In progress</span>
-                      ) : p.caseStudyRoute ? (
-                        <a href={p.caseStudyRoute}
-                          className={`mt-auto inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition ${T.btn}`}>
-                          View Project <ArrowUpRight className="h-4 w-4" />
-                        </a>
+                        <span className="mt-5 py-2.5 text-left text-sm font-semibold opacity-70">In progress</span>
                       ) : (
-                        <button onClick={() => setProject(p)}
-                          className={`mt-auto inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition ${T.btn}`}>
-                          View Project <ArrowUpRight className="h-4 w-4" />
-                        </button>
+                        <span className="mt-5 inline-flex w-fit items-center gap-2 rounded-lg border border-cyan-300/30 px-3 py-1.5 text-sm font-semibold text-cyan-200 transition-colors group-hover:border-cyan-200/60 group-hover:bg-cyan-300/10">
+                          View Case Study
+                          <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 group-focus-visible:translate-x-1 group-focus-visible:-translate-y-1" />
+                        </span>
                       )}
                     </article>
+                    </CardWrapper>
                   </Reveal>
-                ))}
+                  );
+                })}
               </div>
             </div>
           ))}

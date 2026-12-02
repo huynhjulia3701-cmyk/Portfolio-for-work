@@ -6,6 +6,7 @@ import FocuffsProject from "../../Google-Focuffs-CaseStudy-v3/src/pages/FocuffsP
 import ParcheesiCaseStudy from "../../Parcheesi-CaseStudy/src/pages/ParcheesiCaseStudy.jsx";
 import VerifaiCaseStudy from "../../VERIFAI-CaseStudy/src/pages/VerifaiCaseStudy.jsx";
 import SpeakFlowCaseStudy from "../../SpeakFlow-CaseStudy/src/pages/SpeakFlowCaseStudy.jsx";
+import JoyfulStepsCaseStudy from "../../Joyful-Steps-CaseStudy/src/pages/JoyfulStepsCaseStudy.jsx";
 
 const CASE_STUDIES = {
   "#/cineplex": CineplexCaseStudy,
@@ -14,6 +15,7 @@ const CASE_STUDIES = {
   "#/parcheesi": ParcheesiCaseStudy,
   "#/verifai": VerifaiCaseStudy,
   "#/speakflow": SpeakFlowCaseStudy,
+  "#/joyful-steps": JoyfulStepsCaseStudy,
 };
 
 export default function App() {
