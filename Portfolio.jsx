@@ -12,6 +12,7 @@ import tteVideo from "./src/TTE app.mp4";
 import boardGameVideo from "./src/3D Board Game.mp4";
 import joyfulStepsVideo from "./src/JoyfulSteps.mp4";
 import speakFlowVideo from "./src/SpeakFlow.mp4";
+import cineplexVideo from "./src/Cineplex.mp4";
 
 /* ==========================================================================
    1) EDIT YOUR CONTENT HERE  (you should not need to touch anything below)
@@ -78,17 +79,6 @@ const PROJECTS = [
     video: tteVideo,
   },
   {
-    id: "cineplex-redesign",
-    caseStudyRoute: "#/cineplex",
-    group: "Main Project",
-    title: "Redesign App (UX Case Study) - Cineplex",
-    tags: ["User Interface", "UX Research"],
-    summary: "Redesigned the Cineplex mobile app by leveraging real-world insights collected directly from moviegoers. Working part-time at Cineplex allowed me to observe user behavior and gather feedback on common frustrations, including cluttered interfaces, unclear booking steps, and difficulty accessing important information like showtimes and seat selection. The project aims to enhance usability, simplify the ticketing flow, and create a more accessible and intuitive experience for a wider range of users.",
-    colors: ["#a5f3fc", "#93c5fd", "#f9a8d4", "#ecfeff"],
-    icon: "mobile",
-    image: "",
-  },
-  {
     id: "speakflow",
     caseStudyRoute: "#/speakflow",
     group: "Main Project",
@@ -99,6 +89,7 @@ const PROJECTS = [
     icon: "sparkles",
     image: "",
     video: speakFlowVideo,
+    poster: `${import.meta.env.BASE_URL}speakflow-case-study/hero-ui.png`,
   },
   {
     id: "verifai",
@@ -123,6 +114,18 @@ const PROJECTS = [
     icon: "globe",
     image: "",
     video: joyfulStepsVideo,
+  },
+  {
+    id: "cineplex-redesign",
+    caseStudyRoute: "#/cineplex",
+    group: "Main Project",
+    title: "Redesign App (UX Case Study) - Cineplex",
+    tags: ["User Interface", "UX Research"],
+    summary: "Redesigned the Cineplex mobile app by leveraging real-world insights collected directly from moviegoers. Working part-time at Cineplex allowed me to observe user behavior and gather feedback on common frustrations, including cluttered interfaces, unclear booking steps, and difficulty accessing important information like showtimes and seat selection. The project aims to enhance usability, simplify the ticketing flow, and create a more accessible and intuitive experience for a wider range of users.",
+    colors: ["#a5f3fc", "#93c5fd", "#f9a8d4", "#ecfeff"],
+    icon: "mobile",
+    image: "",
+    video: cineplexVideo,
   },
   {
     id: "focuffs",
@@ -936,7 +939,7 @@ export default function Portfolio() {
                       <div className="relative flex h-44 items-center justify-center overflow-hidden rounded-2xl"
                         style={p.image || p.video ? undefined : meshStyle(p.colors)}>
                         {p.video ? (
-                          <video src={p.video} autoPlay loop muted playsInline preload="auto"
+                          <video src={p.video} poster={p.poster} autoPlay loop muted playsInline preload="auto"
                             className="absolute inset-0 h-full w-full object-cover" />
                         ) : p.image ? (
                           <img src={p.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
