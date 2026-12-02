@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import {
-  Sun, Moon, X, ArrowUpRight, Search, LayoutGrid,
+  Sun, Moon, X, ArrowUpRight, Search, LayoutGrid, Copy, Check,
   MousePointerClick, Users, Palette, PenTool, Image as ImageIcon, Code2,
   Layers, Sparkles, Smartphone, Globe, Boxes,
 } from "lucide-react";
+import profilePhoto from "./Profile Photo.jpeg";
 
 /* ==========================================================================
    1) EDIT YOUR CONTENT HERE  (you should not need to touch anything below)
@@ -11,7 +12,7 @@ import {
 
 const PROFILE = {
   name: "Julia Huynh",
-  role: "Interaction Design Student",
+  role: "Interaction Design",
   tagline: "Designing intuitive digital experiences through UX, UI, and interaction design.",
   bio: "I’m an Interaction Design student at George Brown College, with a strong interest in UX/UI design for digital products.\n\nI design intuitive and user-centered experiences by combining research, wireframing, and interactive prototyping.\n\nI’m particularly interested in how users interact with digital systems and make decisions within interfaces.\n\nCurrently seeking UX/UI internship opportunities in Toronto.\n\nI aim to design experiences that not only look good, but actually improve how users think and act.",
   location: "Toronto, Canada",
@@ -26,23 +27,25 @@ const PROFILE = {
                grid, pointer, mobile, globe, boxes   (see ICONS below)
    ------------------------------------------------------------------------- */
 const SKILLS = [
-  { name: "Figma", group: "Design Tools", icon: "palette" },
-  { name: "Adobe After Effects", group: "Design Tools", icon: "sparkles" },
-  { name: "Adobe Premiere", group: "Design Tools", icon: "image" },
-  { name: "Maya (3D Model)", group: "Design Tools", icon: "boxes" },
-  { name: "Adobe InDesign", group: "Design Tools", icon: "pen" },
-  { name: "Wix", group: "Prototyping", icon: "layers" },
+  { name: "Figma", group: "Design Tools and Prototyping", icon: "palette" },
+  { name: "Adobe After Effects", group: "Design Tools and Prototyping", icon: "sparkles" },
+  { name: "Adobe Premiere", group: "Design Tools and Prototyping", icon: "image" },
+  { name: "Maya (3D Model)", group: "Design Tools and Prototyping", icon: "boxes" },
+  { name: "Adobe InDesign", group: "Design Tools and Prototyping", icon: "pen" },
+  { name: "Wix", group: "Design Tools and Prototyping", icon: "layers" },
+  { name: "Canva", group: "Design Tools and Prototyping", icon: "palette" },
+  { name: "CapCut", group: "Design Tools and Prototyping", icon: "image" },
+  { name: "Adobe Lightroom", group: "Design Tools and Prototyping", icon: "image" },
   { name: "User Research", group: "UX & Research", icon: "search" },
   { name: "Usability Testing", group: "UX & Research", icon: "users" },
   { name: "UI Design", group: "Design", icon: "palette" },
   { name: "Wireframing", group: "Design", icon: "grid" },
-  { name: "Prototyping", group: "Design", icon: "pointer" },
   { name: "Design System", group: "Design", icon: "boxes" },
   { name: "Motion Design", group: "Design", icon: "sparkles" },
   { name: "HTML", group: "Front-end", icon: "code" },
   { name: "CSS", group: "Front-end", icon: "code" },
-  { name: "JavaScript", group: "Front-end", icon: "code" },
-  { name: "Next.js", group: "Front-end", icon: "code" },
+  { name: "JavaScript (Basic)", group: "Front-end", icon: "code" },
+  { name: "Next.js (Basic)", group: "Front-end", icon: "code" },
   { name: "Git", group: "Front-end", icon: "code" },
 ];
 
@@ -119,6 +122,11 @@ const PROJECTS = [
   },
 ];
 
+const PROJECT_GROUP_DESCRIPTIONS = {
+  "Main Project": "Main projects represent my core structured work—often developed for school and refined through mentor and instructor critiques.",
+  "Side Project": "Whenever free time opens up, I dive into side projects to chase curiosity, try fresh patterns, and turn everyday observations into tangible concepts.",
+};
+
 /* ---- PROCESS ------------------------------------------------------------ */
 const PROCESS = [
   { title: "Research", icon: "search", text: "Interviews, audits and competitor analysis to find the real problem." },
@@ -129,7 +137,6 @@ const PROCESS = [
 
 /* ---- LINKS -------------------------------------------------------------- */
 const LINKS = [
-  { label: "huynhthuynhi070301@gmail.com", href: "mailto:huynhthuynhi070301@gmail.com", mark: "@" },
   { label: "Behance", href: "https://www.behance.net/thuynhihuynh1", mark: "Bē" },
   { label: "LinkedIn", href: "https://www.linkedin.com/feed/", mark: "in" },
 ];
@@ -744,8 +751,22 @@ export default function Portfolio() {
   });
   const [aboutOpen, setAboutOpen] = useState(false);
   const [project, setProject] = useState(null);
+  const [photoOpen, setPhotoOpen] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
+  const [emailCopyError, setEmailCopyError] = useState(false);
   const closeAbout = useCallback(() => setAboutOpen(false), []);
   const closeProject = useCallback(() => setProject(null), []);
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setEmailCopied(true);
+      setEmailCopyError(false);
+    } catch (error) {
+      console.error("Unable to copy email address:", error);
+      setEmailCopied(false);
+      setEmailCopyError(true);
+    }
+  };
 
   useEffect(() => { try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {} }, [dark]);
 
@@ -773,8 +794,6 @@ export default function Portfolio() {
 
   const groups = {};
   SKILLS.forEach((s) => { const g = s.group || "Other"; (groups[g] = groups[g] || []).push(s); });
-  const initials = PROFILE.name.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase();
-
   return (
     <div className={`relative isolate min-h-screen font-body transition-colors duration-500 ${T.text}`}>
       <style>{`
@@ -803,7 +822,7 @@ export default function Portfolio() {
         {/* Nav is always visible: on phones it drops to its own row under the logo */}
         <nav className="order-3 flex w-full items-center justify-center gap-1 text-sm sm:order-none sm:w-auto">
           <button onClick={() => setAboutOpen(true)} className="rounded-full px-3 py-1.5 transition hover:bg-white/30">About me</button>
-          <a href="#work" className="rounded-full px-3 py-1.5 transition hover:bg-white/30">My Work</a>
+          <a href="#work" className="rounded-full px-3 py-1.5 transition hover:bg-white/30">My Project</a>
           <a href="#contact" className="rounded-full px-3 py-1.5 transition hover:bg-white/30">Contact</a>
         </nav>
         <button onClick={() => setDark((d) => !d)} aria-label="Toggle light / dark mode"
@@ -848,6 +867,7 @@ export default function Portfolio() {
           {["Main Project", "Side Project"].map((group) => (
             <div key={group} className="mt-8">
               <h3 className="font-display text-2xl font-semibold">{group}</h3>
+              <p className={`mt-2 max-w-3xl text-sm leading-relaxed ${T.muted}`}>{PROJECT_GROUP_DESCRIPTIONS[group]}</p>
               <div className="mt-5 grid items-stretch gap-6 md:grid-cols-3">
                 {PROJECTS.filter((p) => p.group === group).map((p, i) => (
                   <Reveal key={p.id} delay={i * 100} className="h-full">
@@ -912,11 +932,17 @@ export default function Portfolio() {
             <div className={`rounded-[2rem] border p-8 text-center backdrop-blur-md sm:p-12 ${T.glass}`}>
               <h2 className="font-display text-3xl font-semibold sm:text-4xl">Let's make something flow.</h2>
               <p className={`mx-auto mt-3 max-w-md ${T.muted}`}>Currently seeking UX/UI internship opportunities in Toronto.</p>
-              <span aria-disabled="true" title="Résumé link coming soon"
-                className={`mt-6 inline-flex cursor-not-allowed items-center gap-3 rounded-full px-6 py-3 text-sm font-semibold opacity-60 ${T.btn}`}>
-                View My Résumé
-              </span>
+              <a href="/Julia-Huynh-Resume.docx" target="_blank" rel="noreferrer"
+                className={`mt-6 inline-flex items-center gap-3 rounded-full px-6 py-3 text-sm font-semibold transition ${T.btn}`}>
+                View my Résumé <ArrowUpRight className="h-4 w-4" />
+              </a>
               <div className="mt-4 flex flex-wrap justify-center gap-3">
+                <button type="button" onClick={copyEmail} aria-label={`Copy ${PROFILE.email}`}
+                  className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold backdrop-blur-md transition ${T.ghost}`}>
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-black/15 text-[11px] font-bold">@</span>
+                  {emailCopied ? "Email copied" : PROFILE.email}
+                  {emailCopied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                </button>
                 {LINKS.map((l) => (
                   <a key={l.label} href={l.href} target="_blank" rel="noreferrer"
                     className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold backdrop-blur-md transition ${T.ghost}`}>
@@ -925,6 +951,11 @@ export default function Portfolio() {
                   </a>
                 ))}
               </div>
+              {emailCopyError && (
+                <p role="status" className={`mt-3 text-sm ${T.muted}`}>
+                  Could not copy automatically. Please copy {PROFILE.email} manually.
+                </p>
+              )}
             </div>
           </Reveal>
         </section>
@@ -937,8 +968,10 @@ export default function Portfolio() {
       {/* ---------- About / Skills pop-up ---------- */}
       <Modal open={aboutOpen} onClose={closeAbout} className={T.modal}>
         <div className="flex items-center gap-4">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-xl font-bold text-white"
-            style={meshStyle(["#38bdf8", "#a78bfa", "#fb923c", "#0ea5e9"])}>{initials}</div>
+          <button type="button" onClick={() => setPhotoOpen(true)} aria-label="View profile photo"
+            className="h-16 w-16 shrink-0 overflow-hidden rounded-full ring-2 ring-white/70 transition hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+            <img src={profilePhoto} alt={`${PROFILE.name} profile`} className="h-full w-full object-cover" />
+          </button>
           <div>
             <h3 className="font-display text-2xl font-semibold">{PROFILE.name}</h3>
             <p className={`text-sm ${T.muted}`}>{PROFILE.role} · {PROFILE.location}</p>
@@ -947,6 +980,18 @@ export default function Portfolio() {
         {PROFILE.bio.split("\n\n").map((paragraph) => (
           <p key={paragraph} className={`mt-4 text-sm leading-relaxed ${T.muted}`}>{paragraph}</p>
         ))}
+
+        {photoOpen && (
+          <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/85 p-6 backdrop-blur-sm"
+            role="dialog" aria-modal="true" aria-label="Profile photo" onClick={() => setPhotoOpen(false)}>
+            <button type="button" onClick={() => setPhotoOpen(false)} aria-label="Close profile photo"
+              className="absolute right-6 top-6 rounded-full bg-white/15 p-3 text-white transition hover:bg-white/25">
+              <X className="h-5 w-5" />
+            </button>
+            <img src={profilePhoto} alt={PROFILE.name} onClick={(event) => event.stopPropagation()}
+              className="max-h-[80vh] max-w-full rounded-2xl object-contain shadow-2xl" />
+          </div>
+        )}
 
         <h4 className="font-display mt-6 text-lg font-semibold">Skills</h4>
         {Object.entries(groups).map(([g, list]) => (
