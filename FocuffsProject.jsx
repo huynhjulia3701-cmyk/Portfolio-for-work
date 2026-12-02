@@ -23,8 +23,8 @@ import CaseStudyShell, { Section, Card, Fig, Hero, goTo } from "./TTE-case-studi
    EDIT YOUR CONTENT HERE
    ========================================================================== */
 
-const BASE = (typeof import.meta !== "undefined" && import.meta.env && import.meta.env.BASE_URL) || "/";
-const asset = (f) => `${BASE}focuffs/${f}`;
+const BASE = import.meta.env.BASE_URL;
+const asset = (file) => `${BASE.endsWith("/") ? BASE : `${BASE}/`}focuffs/${file}`;
 
 const META = {
   title: "Google Focuffs",

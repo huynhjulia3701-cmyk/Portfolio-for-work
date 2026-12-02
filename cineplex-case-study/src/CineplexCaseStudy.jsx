@@ -187,16 +187,16 @@ function Segmented({ options, value, onChange, T }) {
   );
 }
 
-function Compare({ before, after, alt, onZoom, T }) {
+function Compare({ before, after, alt, onZoom, T, className = "" }) {
   const [side, setSide] = useState("after");
   return (
-    <div>
+    <div className={className}>
       <Segmented T={T} value={side} onChange={setSide} options={[{ value: "before", label: "Before" }, { value: "after", label: "After" }]} />
       <div className="mt-4 grid items-center">
         {[["before", before], ["after", after]].map(([s, src]) => (
           <button key={s} onClick={() => onZoom(src, `${alt} (${s})`)} tabIndex={side === s ? 0 : -1}
-            className={`[grid-area:1/1] overflow-hidden rounded-2xl border backdrop-blur-md transition duration-500 ${T.glass} ${side === s ? "opacity-100" : "pointer-events-none translate-y-2 opacity-0"}`}>
-            <img src={src} alt={`${alt} (${s})`} loading="lazy" className="w-full" />
+            className={`[grid-area:1/1] w-full overflow-hidden rounded-2xl border backdrop-blur-md transition duration-500 ${T.glass} ${side === s ? "opacity-100" : "pointer-events-none translate-y-2 opacity-0"}`}>
+            <img src={src} alt={`${alt} (${s})`} loading="lazy" className="block h-auto w-full max-w-none" />
           </button>
         ))}
       </div>
@@ -582,7 +582,14 @@ export default function CineplexCaseStudy() {
               <p className={`mb-5 mt-2 max-w-2xl leading-relaxed ${T.muted}`}>
                 One clear confirmation with auditorium and seat numbers next to a scannable QR code. Tickets can go to Apple Wallet or be shared with friends through the Cineplex app, a contact or another app.
               </p>
-              <Compare T={T} onZoom={onZoom} before={img("hifi-wallet-before")} after={img("hifi-wallet-after")} alt="Tickets" />
+              <Compare
+                T={T}
+                onZoom={onZoom}
+                before={img("hifi-wallet-before")}
+                after={img("hifi-wallet-after")}
+                alt="Tickets"
+                className="mx-auto w-full max-w-6xl"
+              />
             </div>
           </div>
         </Section>

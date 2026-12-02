@@ -9,6 +9,7 @@ import yesVideo from "./src/yes-26-demo.mp4";
 import focuffsVideo from "./src/Focuffs.mp4";
 import verifaiVideo from "./src/Verifai.mp4";
 import tteVideo from "./src/TTE app.mp4";
+import boardGameVideo from "./3D Board Game.mp4";
 
 /* ==========================================================================
    1) EDIT YOUR CONTENT HERE  (you should not need to touch anything below)
@@ -66,7 +67,7 @@ const PROJECTS = [
     id: "time-to-eat",
     caseStudyRoute: "#/tte",
     group: "Main Project",
-    title: "Time To Eat (TTE) App Project",
+    title: "Application Design - Time To Eat (TTE) Delivery",
     tags: ["Market Research", "User Interface", "Prototyping", "App"],
     summary: "Time To Eat (TTE) aims to position itself as a customer-centric platform, prioritizing affordable, fast, and personalized food delivery services.",
     colors: ["#7dd3fc", "#c4b5fd", "#fdba74", "#e0f2fe"],
@@ -78,7 +79,7 @@ const PROJECTS = [
     id: "cineplex-redesign",
     caseStudyRoute: "#/cineplex",
     group: "Main Project",
-    title: "Redesign App (UX Case Study)",
+    title: "Redesign App (UX Case Study) - Cineplex",
     tags: ["User Interface", "UX Research"],
     summary: "Redesigned the Cineplex mobile app by leveraging real-world insights collected directly from moviegoers. Working part-time at Cineplex allowed me to observe user behavior and gather feedback on common frustrations, including cluttered interfaces, unclear booking steps, and difficulty accessing important information like showtimes and seat selection. The project aims to enhance usability, simplify the ticketing flow, and create a more accessible and intuitive experience for a wider range of users.",
     colors: ["#a5f3fc", "#93c5fd", "#f9a8d4", "#ecfeff"],
@@ -98,6 +99,7 @@ const PROJECTS = [
   },
   {
     id: "verifai",
+    caseStudyRoute: "#/verifai",
     group: "Main Project",
     title: "Concept Product Design - VERIFAI - Education AI App",
     tags: ["UX/UI Design", "UX Research"],
@@ -118,20 +120,33 @@ const PROJECTS = [
     image: "",
   },
   {
+    id: "focuffs",
+    caseStudyRoute: "#/focuffs",
+    group: "Side Project",
+    title: "Product Design - Focuffs",
+    tags: ["Product Design", "In Progress"],
+    summary: "A discreet AI ear-clip wearable designed to cut through digital noise, sync campus ecosystems, and save students' daily \"focus budget.\"",
+    colors: ["#a7f3d0", "#67e8f9", "#c4b5fd", "#d9f99d"],
+    icon: "boxes",
+    image: "",
+    video: focuffsVideo,
+  },
+  {
     id: "board-game-3d-design",
     caseStudyRoute: "#/parcheesi",
     group: "Side Project",
-    title: "Board Game 3D Design",
+    title: "Board Game 3D Design - Harry Potter Parcheesi",
     tags: ["3D Design", "Board Game"],
-    summary: "A 3D design project exploring a board game concept.",
+    summary: "A wizarding-world reimagining of the classic cross-and-circle race game, pairing Hogwarts house rivalry with custom 3D-modeled pieces and pack",
     colors: ["#93c5fd", "#c4b5fd", "#fcd34d", "#bfdbfe"],
     icon: "boxes",
     image: "",
+    video: boardGameVideo,
   },
   {
     id: "yes-volunteer",
     group: "Side Project",
-    title: "YES! 26 Volunteer",
+    title: "Visual Design - YES! 26 Volunteer",
     tags: ["Visual Design", "In Progress"],
     summary: "Designed a visually experimental interface using fragmented layouts, layered imagery, and bold color contrasts. Focused on UI composition, typography, and visual hierarchy to create a dynamic, glitch-inspired aesthetic. This project emphasizes visual design rather than UX development.",
     colors: ["#fda4af", "#c084fc", "#facc15", "#fb7185"],
@@ -139,18 +154,6 @@ const PROJECTS = [
     image: "",
     video: yesVideo,
     inProgress: true,
-  },
-  {
-    id: "focuffs",
-    caseStudyRoute: "#/focuffs",
-    group: "Side Project",
-    title: "Product Design - Focuffs",
-    tags: ["Product Design", "In Progress"],
-    summary: " Update later",
-    colors: ["#a7f3d0", "#67e8f9", "#c4b5fd", "#d9f99d"],
-    icon: "boxes",
-    image: "",
-    video: focuffsVideo,
   },
 ];
 
@@ -865,7 +868,7 @@ export default function Portfolio() {
 
       <main className="mx-auto max-w-5xl px-4 sm:px-6">
         {/* ---------- Hero ---------- */}
-        <section className="flex min-h-screen flex-col justify-center pb-10 pt-36 sm:pt-28">
+        <section className="flex flex-col justify-center pb-12 pt-36 sm:pt-28">
           <Reveal>
             <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs backdrop-blur-md ${T.chip}`}>
               <Sparkles className="h-3.5 w-3.5" /> Portfolio 2026
@@ -892,7 +895,7 @@ export default function Portfolio() {
         </section>
 
         {/* ---------- Projects ---------- */}
-        <section id="work" className="scroll-mt-32 py-16">
+        <section id="work" className="scroll-mt-32 pt-12 pb-16">
           <Reveal>
             <h2 className="font-display text-3xl font-semibold sm:text-4xl">Project</h2>
           </Reveal>

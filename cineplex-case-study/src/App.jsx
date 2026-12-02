@@ -2,16 +2,18 @@ import React, { useEffect, useState } from "react";
 import Portfolio from "../../Portfolio.jsx";
 import CineplexCaseStudy from "./CineplexCaseStudy";
 import TteCaseStudy from "../../TTE-case-studies/src/TteCaseStudy.jsx";
-import SpeakFlowCaseStudy from "../../speakflow-case-study/src/SpeakFlowCaseStudy.jsx";
-import FocuffsProject from "../../FocuffsProject.jsx";
+import FocuffsProject from "../../Google-Focuffs-CaseStudy-v3/src/pages/FocuffsProject.jsx";
 import ParcheesiCaseStudy from "../../Parcheesi-CaseStudy/src/pages/ParcheesiCaseStudy.jsx";
+import VerifaiCaseStudy from "../../VERIFAI-CaseStudy/src/pages/VerifaiCaseStudy.jsx";
+import SpeakFlowCaseStudy from "../../SpeakFlow-CaseStudy/src/pages/SpeakFlowCaseStudy.jsx";
 
 const CASE_STUDIES = {
   "#/cineplex": CineplexCaseStudy,
   "#/tte": TteCaseStudy,
-  "#/speakflow": SpeakFlowCaseStudy,
   "#/focuffs": FocuffsProject,
   "#/parcheesi": ParcheesiCaseStudy,
+  "#/verifai": VerifaiCaseStudy,
+  "#/speakflow": SpeakFlowCaseStudy,
 };
 
 export default function App() {
