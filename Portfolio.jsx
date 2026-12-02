@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import {
-  Sun, Moon, X, Copy, Check, ArrowUpRight, Mail, Search, LayoutGrid,
+  Sun, Moon, X, ArrowUpRight, Search, LayoutGrid,
   MousePointerClick, Users, Palette, PenTool, Image as ImageIcon, Code2,
   Layers, Sparkles, Smartphone, Globe, Boxes,
 } from "lucide-react";
@@ -10,13 +10,12 @@ import {
    ========================================================================== */
 
 const PROFILE = {
-  name: "Your Name",
-  role: "UI/UX Designer",
-  tagline:
-    "Designing digital experiences that flow like water: calm, curious, and always in motion.",
-  bio: "I'm a UI/UX designer who loves turning messy problems into gentle, intuitive experiences. I care about research, clean systems and the small moments of delight that make a product feel alive.",
-  location: "Your City, Country",
-  email: "hello@yourname.com",
+  name: "Julia Huynh",
+  role: "Interaction Design Student",
+  tagline: "Designing intuitive digital experiences through UX, UI, and interaction design.",
+  bio: "I’m an Interaction Design student at George Brown College, with a strong interest in UX/UI design for digital products.\n\nI design intuitive and user-centered experiences by combining research, wireframing, and interactive prototyping.\n\nI’m particularly interested in how users interact with digital systems and make decisions within interfaces.\n\nCurrently seeking UX/UI internship opportunities in Toronto.\n\nI aim to design experiences that not only look good, but actually improve how users think and act.",
+  location: "Toronto, Canada",
+  email: "huynhthuynhi070301@gmail.com",
 };
 
 /* ---- SKILLS --------------------------------------------------------------
@@ -25,92 +24,98 @@ const PROFILE = {
    - group:    category title (a NEW group name automatically creates a new section)
    - icon:     one of: palette, pen, image, code, layers, sparkles, users, search,
                grid, pointer, mobile, globe, boxes   (see ICONS below)
-   - level:    optional, 0-100 (draws a thin progress bar). Delete it to hide the bar.
-   - featured: optional, true = also shown under "Tools" in the Process section
    ------------------------------------------------------------------------- */
 const SKILLS = [
-  { name: "Figma", group: "Design Tools", icon: "palette", level: 95, featured: true },
-  { name: "Illustrator", group: "Design Tools", icon: "pen", level: 85 },
-  { name: "Photoshop", group: "Design Tools", icon: "image", level: 80 },
-  { name: "Framer", group: "Prototyping", icon: "layers", level: 75, featured: true },
-  { name: "Design Systems", group: "Prototyping", icon: "boxes", level: 85 },
-  { name: "HTML", group: "Front-end", icon: "code", level: 80 },
-  { name: "CSS", group: "Front-end", icon: "code", level: 80 },
-  { name: "React (basics)", group: "Front-end", icon: "code", level: 55, featured: true },
-  { name: "User Research", group: "UX", icon: "search", level: 85 },
-  { name: "Wireframing", group: "UX", icon: "grid", level: 90 },
-  { name: "Usability Testing", group: "UX", icon: "users", level: 80 },
+  { name: "Figma", group: "Design Tools", icon: "palette" },
+  { name: "Adobe After Effects", group: "Design Tools", icon: "sparkles" },
+  { name: "Adobe Premiere", group: "Design Tools", icon: "image" },
+  { name: "Maya (3D Model)", group: "Design Tools", icon: "boxes" },
+  { name: "Adobe InDesign", group: "Design Tools", icon: "pen" },
+  { name: "Wix", group: "Prototyping", icon: "layers" },
+  { name: "User Research", group: "UX & Research", icon: "search" },
+  { name: "Usability Testing", group: "UX & Research", icon: "users" },
+  { name: "UI Design", group: "Design", icon: "palette" },
+  { name: "Wireframing", group: "Design", icon: "grid" },
+  { name: "Prototyping", group: "Design", icon: "pointer" },
+  { name: "Design System", group: "Design", icon: "boxes" },
+  { name: "Motion Design", group: "Design", icon: "sparkles" },
+  { name: "HTML", group: "Front-end", icon: "code" },
+  { name: "CSS", group: "Front-end", icon: "code" },
+  { name: "JavaScript", group: "Front-end", icon: "code" },
+  { name: "Next.js", group: "Front-end", icon: "code" },
+  { name: "Git", group: "Front-end", icon: "code" },
 ];
 
 /* ---- PROJECTS ------------------------------------------------------------
    To add a project, copy one object and paste it at the end of this array.
-   - colors:   4 colors used for the dreamy mesh-gradient cover
-   - image:    optional cover image URL (replaces the gradient). Leave "" for gradient.
-   - link:     optional external case-study URL (Behance, Notion, etc.)
-   - sections: the "items inside a project". Add/remove as many as you like:
-               { heading: "Research", text: "...", image: "optional url" }
-   - gallery:  optional list of image URLs shown at the bottom of the pop-up
+   - group:       project section, either Main Project or Side Project
+   - summary:     full description shown on hover and in the project pop-up
+   - inProgress:  true disables opening the project pop-up
+   - colors:      4 colors used for the mesh-gradient cover
+   - image:       optional cover image URL. Leave "" for gradient.
    ------------------------------------------------------------------------- */
 const PROJECTS = [
   {
-    id: "koi-budget",
-    title: "Koi: Mindful Budgeting",
-    category: "Mobile App",
-    tags: ["Mobile App", "Fintech", "iOS"],
-    year: "2025",
-    role: "Lead UI/UX Designer",
-    tools: ["Figma", "Principle"],
-    summary: "A calm money app that turns spending habits into a gentle daily ritual.",
+    id: "time-to-eat",
+    group: "Main Project",
+    title: "Time To Eat (TTE) App Project",
+    tags: ["Market Research", "User Interface", "Prototyping", "App"],
+    summary: "Time To Eat (TTE) aims to position itself as a customer-centric platform, prioritizing affordable, fast, and personalized food delivery services.",
     colors: ["#7dd3fc", "#c4b5fd", "#fdba74", "#e0f2fe"],
     icon: "mobile",
     image: "",
-    link: "",
-    sections: [
-      { heading: "The problem", text: "Young adults abandon budgeting apps within two weeks because they feel stressful and punishing." },
-      { heading: "The solution", text: "A soft, visual approach: spending becomes a pond that stays balanced. No red numbers, just gentle nudges." },
-      { heading: "Results", text: "Retention after 30 days improved by 38% in the pilot test with 40 participants." },
-    ],
-    gallery: [],
   },
   {
-    id: "tide-ds",
-    title: "Tide Design System",
-    category: "Design System",
-    tags: ["Design System", "Components", "Documentation"],
-    year: "2025",
-    role: "Design System Designer",
-    tools: ["Figma", "Storybook"],
-    summary: "A scalable component library that unified 4 products under one visual language.",
+    id: "cineplex-redesign",
+    group: "Main Project",
+    title: "Redesign App (UX Case Study)",
+    tags: ["User Interface", "UX Research"],
+    summary: "Redesigned the Cineplex mobile app by leveraging real-world insights collected directly from moviegoers. Working part-time at Cineplex allowed me to observe user behavior and gather feedback on common frustrations, including cluttered interfaces, unclear booking steps, and difficulty accessing important information like showtimes and seat selection. The project aims to enhance usability, simplify the ticketing flow, and create a more accessible and intuitive experience for a wider range of users.",
     colors: ["#a5f3fc", "#93c5fd", "#f9a8d4", "#ecfeff"],
-    icon: "boxes",
+    icon: "mobile",
     image: "",
-    link: "",
-    sections: [
-      { heading: "Audit", text: "Mapped 120+ inconsistent components across products and grouped them into a shared core." },
-      { heading: "System", text: "Tokens for color, spacing and motion, plus 60 documented components with usage rules." },
-      { heading: "Impact", text: "Design-to-dev handoff time dropped by roughly 45%." },
-    ],
-    gallery: [],
   },
   {
-    id: "current-dash",
-    title: "Current Analytics Dashboard",
-    category: "Web App",
-    tags: ["Web App", "Dashboard", "B2B"],
-    year: "2024",
-    role: "Product Designer",
-    tools: ["Figma", "Framer"],
-    summary: "A data dashboard that helps teams see what matters without drowning in charts.",
+    id: "verifai",
+    group: "Main Project",
+    title: "Concept Product Design - VERIFAI - Education AI App",
+    tags: ["UX/UI Design", "UX Research"],
+    summary: "VERIFAI is a social learning app that empowers users to recognize and respond to AI-generated misinformation. The solution integrates interactive learning modules, community-driven discussions, and content verification features to reduce confusion and improve trust in digital information. The design focuses on simplifying complex information, lowering cognitive load, and guiding users through a clear journey—from awareness to active contribution—encouraging responsible and informed online behavior.",
     colors: ["#99f6e4", "#a5b4fc", "#fecdd3", "#f0fdfa"],
+    icon: "sparkles",
+    image: "",
+  },
+  {
+    id: "joyful-steps",
+    group: "Main Project",
+    title: "Web design - Joyful Steps",
+    tags: ["UX/UI", "Branding", "Prototype"],
+    summary: "This project focuses on designing a centralized platform for Portuguese folklore communities in Canada, enabling users to discover events, purchase tickets, and engage with cultural activities. It also integrates volunteer coordination and communication features to strengthen community participation and connection.",
+    colors: ["#fcd4a5", "#f9a8d4", "#c4b5fd", "#fff1e6"],
     icon: "globe",
     image: "",
-    link: "",
-    sections: [
-      { heading: "Research", text: "12 interviews revealed that people only check 3 metrics daily, yet the old UI showed 40." },
-      { heading: "Design", text: "A focus view with progressive disclosure: the essentials first, the depth on demand." },
-      { heading: "Outcome", text: "Task completion time reduced by 52% in usability testing." },
-    ],
-    gallery: [],
+  },
+  {
+    id: "yes-volunteer",
+    group: "Side Project",
+    title: "YES! 26 Volunteer",
+    tags: ["Visual Design", "In Progress"],
+    summary: "Designed a visually experimental interface using fragmented layouts, layered imagery, and bold color contrasts. Focused on UI composition, typography, and visual hierarchy to create a dynamic, glitch-inspired aesthetic. This project emphasizes visual design rather than UX development. (Still in progress)",
+    colors: ["#fda4af", "#c084fc", "#facc15", "#fb7185"],
+    icon: "sparkles",
+    image: "",
+    inProgress: true,
+  },
+  {
+    id: "focuffs",
+    group: "Side Project",
+    title: "Product Design - Focuffs",
+    tags: ["Product Design", "In Progress"],
+    summary: "(Still in progress)",
+    colors: ["#a7f3d0", "#67e8f9", "#c4b5fd", "#d9f99d"],
+    icon: "boxes",
+    image: "",
+    inProgress: true,
   },
 ];
 
@@ -124,9 +129,9 @@ const PROCESS = [
 
 /* ---- LINKS -------------------------------------------------------------- */
 const LINKS = [
-  { label: "Behance", href: "https://www.behance.net/yourname", mark: "Bē" },
-  { label: "Dribbble", href: "https://dribbble.com/yourname", mark: "Dr" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/yourname", mark: "in" },
+  { label: "huynhthuynhi070301@gmail.com", href: "mailto:huynhthuynhi070301@gmail.com", mark: "@" },
+  { label: "Behance", href: "https://www.behance.net/thuynhihuynh1", mark: "Bē" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/feed/", mark: "in" },
 ];
 
 /* Icon registry: add more lucide icons here, then use the key in SKILLS / PROCESS */
@@ -739,7 +744,6 @@ export default function Portfolio() {
   });
   const [aboutOpen, setAboutOpen] = useState(false);
   const [project, setProject] = useState(null);
-  const [copied, setCopied] = useState(false);
   const closeAbout = useCallback(() => setAboutOpen(false), []);
   const closeProject = useCallback(() => setProject(null), []);
 
@@ -769,22 +773,7 @@ export default function Portfolio() {
 
   const groups = {};
   SKILLS.forEach((s) => { const g = s.group || "Other"; (groups[g] = groups[g] || []).push(s); });
-  const tools = SKILLS.filter((s) => s.featured);
   const initials = PROFILE.name.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase();
-
-  const copyEmail = async () => {
-    try { await navigator.clipboard.writeText(PROFILE.email); }
-    catch {
-      const ta = document.createElement("textarea");
-      ta.value = PROFILE.email; document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); } catch {}
-      document.body.removeChild(ta);
-    }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  let chipIndex = 0;
 
   return (
     <div className={`relative isolate min-h-screen font-body transition-colors duration-500 ${T.text}`}>
@@ -795,12 +784,8 @@ export default function Portfolio() {
         .font-display{font-family:'Fraunces',Georgia,serif}
         @keyframes fadeIn{from{opacity:0}to{opacity:1}}
         @keyframes popIn{from{opacity:0;transform:translateY(16px) scale(.95)}to{opacity:1;transform:none}}
-        @keyframes chipIn{from{opacity:0;transform:translateY(10px) scale(.85)}to{opacity:1;transform:none}}
-        @keyframes grow{from{width:0}}
         .fade-in{animation:fadeIn .25s ease both}
         .pop-in{animation:popIn .4s cubic-bezier(.2,.9,.3,1.15) both}
-        .chip-in{animation:chipIn .5s cubic-bezier(.2,.9,.3,1.2) both}
-        .bar-grow{animation:grow 1s ease-out both}
       `}</style>
 
       <PiscesBackground dark={dark} />
@@ -847,52 +832,60 @@ export default function Portfolio() {
           </Reveal>
           <Reveal delay={300} className="mt-8 flex flex-wrap gap-3">
             <a href="#work" className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition ${T.btn}`}>
-              View selected work <ArrowUpRight className="h-4 w-4" />
+              View Project <ArrowUpRight className="h-4 w-4" />
             </a>
             <a href="#contact" className={`inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold backdrop-blur-md transition ${T.ghost}`}>
               Get in touch
             </a>
           </Reveal>
-          <Reveal delay={400}>
-            <p className={`mt-10 text-sm ${T.muted}`}>Try hovering, tapping or scrolling: the fish will react. ✦</p>
-          </Reveal>
         </section>
 
-        {/* ---------- Selected Works ---------- */}
+        {/* ---------- Projects ---------- */}
         <section id="work" className="scroll-mt-32 py-16">
           <Reveal>
-            <h2 className="font-display text-3xl font-semibold sm:text-4xl">Selected Works</h2>
-            <p className={`mt-2 ${T.muted}`}>A few case studies I'm proud of.</p>
+            <h2 className="font-display text-3xl font-semibold sm:text-4xl">Project</h2>
           </Reveal>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {PROJECTS.map((p, i) => (
-              <Reveal key={p.id} delay={i * 120}>
-                <article className={`group flex h-full flex-col rounded-3xl border p-4 backdrop-blur-md transition duration-300 hover:-translate-y-1 ${T.glass}`}>
-                  <div className="relative flex h-44 items-center justify-center overflow-hidden rounded-2xl"
-                    style={p.image ? { backgroundImage: `url(${p.image})`, backgroundSize: "cover", backgroundPosition: "center" } : meshStyle(p.colors)}>
-                    {!p.image && <Icon name={p.icon} className="h-12 w-12 text-white/80 drop-shadow transition duration-500 group-hover:scale-110" />}
-                  </div>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {p.tags.map((t) => (
-                      <span key={t} className={`rounded-full border px-2.5 py-0.5 text-xs ${T.chip}`}>{t}</span>
-                    ))}
-                  </div>
-                  <h3 className="font-display mt-3 text-xl font-semibold">{p.title}</h3>
-                  <p className={`mt-1 flex-1 text-sm leading-relaxed ${T.muted}`}>{p.summary}</p>
-                  <button onClick={() => setProject(p)}
-                    className={`mt-4 inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition ${T.btn}`}>
-                    View case study <ArrowUpRight className="h-4 w-4" />
-                  </button>
-                </article>
-              </Reveal>
-            ))}
-          </div>
+          {["Main Project", "Side Project"].map((group) => (
+            <div key={group} className="mt-8">
+              <h3 className="font-display text-2xl font-semibold">{group}</h3>
+              <div className="mt-5 grid items-stretch gap-6 md:grid-cols-3">
+                {PROJECTS.filter((p) => p.group === group).map((p, i) => (
+                  <Reveal key={p.id} delay={i * 100} className="h-full">
+                    <article className={`group relative flex h-full flex-col rounded-3xl border p-4 backdrop-blur-md transition duration-300 hover:-translate-y-1 ${T.glass}`}>
+                      <div className="relative flex h-44 items-center justify-center overflow-hidden rounded-2xl"
+                        style={p.image ? { backgroundImage: `url(${p.image})`, backgroundSize: "cover", backgroundPosition: "center" } : meshStyle(p.colors)}>
+                        {!p.image && <Icon name={p.icon} className="h-12 w-12 text-white/80 drop-shadow transition duration-500 group-hover:scale-110" />}
+                      </div>
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {p.tags.map((t) => (
+                          <span key={t} className={`rounded-full border px-2.5 py-0.5 text-xs ${T.chip}`}>{t}</span>
+                        ))}
+                      </div>
+                      <h4 className="font-display mt-3 text-xl font-semibold">{p.title}</h4>
+                      <p className={`mt-1 flex-1 text-sm leading-relaxed line-clamp-3 ${T.muted}`}>{p.summary}</p>
+                      <div aria-hidden="true" className="pointer-events-none absolute inset-4 z-10 overflow-y-auto rounded-2xl bg-slate-950/90 p-5 text-sm leading-relaxed text-white opacity-0 shadow-xl transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
+                        {p.summary}
+                      </div>
+                      {p.inProgress ? (
+                        <span className="mt-4 text-center text-sm font-semibold opacity-70">In progress</span>
+                      ) : (
+                        <button onClick={() => setProject(p)}
+                          className={`mt-4 inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition ${T.btn}`}>
+                          View Project <ArrowUpRight className="h-4 w-4" />
+                        </button>
+                      )}
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          ))}
         </section>
 
-        {/* ---------- Process & Tools ---------- */}
+        {/* ---------- Design Process ---------- */}
         <section id="process" className="scroll-mt-32 py-16">
           <Reveal>
-            <h2 className="font-display text-3xl font-semibold sm:text-4xl">Design Process & Tools</h2>
+            <h2 className="font-display text-3xl font-semibold sm:text-4xl">Design Process</h2>
             <p className={`mt-2 ${T.muted}`}>From curiosity to a product that flows.</p>
           </Reveal>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -911,19 +904,6 @@ export default function Portfolio() {
               </Reveal>
             ))}
           </div>
-          <Reveal delay={150}>
-            <div className={`mt-6 flex flex-wrap items-center gap-3 rounded-3xl border p-5 backdrop-blur-md ${T.glass}`}>
-              <span className="mr-2 text-sm font-semibold">Tools I use daily</span>
-              {tools.map((t) => (
-                <span key={t.name} className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm ${T.chip}`}>
-                  <Icon name={t.icon} className="h-4 w-4" /> {t.name}
-                </span>
-              ))}
-              <button onClick={() => setAboutOpen(true)} className={`ml-auto text-sm font-semibold underline-offset-4 hover:underline ${T.accent}`}>
-                See all skills →
-              </button>
-            </div>
-          </Reveal>
         </section>
 
         {/* ---------- Contact ---------- */}
@@ -931,14 +911,11 @@ export default function Portfolio() {
           <Reveal>
             <div className={`rounded-[2rem] border p-8 text-center backdrop-blur-md sm:p-12 ${T.glass}`}>
               <h2 className="font-display text-3xl font-semibold sm:text-4xl">Let's make something flow.</h2>
-              <p className={`mx-auto mt-3 max-w-md ${T.muted}`}>Open to freelance projects, collaborations and full-time roles.</p>
-              <button onClick={copyEmail}
-                className={`mt-6 inline-flex items-center gap-3 rounded-full px-6 py-3 text-sm font-semibold transition ${T.btn}`}>
-                <Mail className="h-4 w-4" /> {PROFILE.email}
-                {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-                <span className="sr-only">Copy email</span>
-              </button>
-              <p className={`mt-2 h-5 text-xs ${T.muted}`}>{copied ? "Copied to clipboard ✓" : "Click to copy my email"}</p>
+              <p className={`mx-auto mt-3 max-w-md ${T.muted}`}>Currently seeking UX/UI internship opportunities in Toronto.</p>
+              <span aria-disabled="true" title="Résumé link coming soon"
+                className={`mt-6 inline-flex cursor-not-allowed items-center gap-3 rounded-full px-6 py-3 text-sm font-semibold opacity-60 ${T.btn}`}>
+                View My Résumé
+              </span>
               <div className="mt-4 flex flex-wrap justify-center gap-3">
                 {LINKS.map((l) => (
                   <a key={l.label} href={l.href} target="_blank" rel="noreferrer"
@@ -952,8 +929,8 @@ export default function Portfolio() {
           </Reveal>
         </section>
 
-        <footer className={`pb-10 pt-4 text-center text-xs ${T.muted}`}>
-          © {new Date().getFullYear()} {PROFILE.name} · Designed with a little current ♓
+        <footer className={`py-16 text-center text-xs ${T.muted}`}>
+          © 2026 Julia Huynh - Portfolio
         </footer>
       </main>
 
@@ -967,31 +944,22 @@ export default function Portfolio() {
             <p className={`text-sm ${T.muted}`}>{PROFILE.role} · {PROFILE.location}</p>
           </div>
         </div>
-        <p className={`mt-4 text-sm leading-relaxed ${T.muted}`}>{PROFILE.bio}</p>
+        {PROFILE.bio.split("\n\n").map((paragraph) => (
+          <p key={paragraph} className={`mt-4 text-sm leading-relaxed ${T.muted}`}>{paragraph}</p>
+        ))}
 
         <h4 className="font-display mt-6 text-lg font-semibold">Skills</h4>
         {Object.entries(groups).map(([g, list]) => (
           <div key={g} className="mt-4">
             <p className={`text-xs font-semibold uppercase tracking-widest ${T.accent}`}>{g}</p>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
-              {list.map((s) => {
-                const d = chipIndex++ * 60;
-                return (
-                  <div key={s.name} style={{ animationDelay: `${d}ms` }}
-                    className={`chip-in rounded-2xl border px-3 py-2.5 ${T.chip}`}>
-                    <div className="flex items-center gap-2 text-sm font-medium">
-                      <Icon name={s.icon} className="h-4 w-4" /> {s.name}
-                      {typeof s.level === "number" && <span className="ml-auto text-xs opacity-60">{s.level}%</span>}
-                    </div>
-                    {typeof s.level === "number" && (
-                      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-black/10">
-                        <div className={`bar-grow h-full rounded-full ${T.bar}`}
-                          style={{ width: `${clamp(s.level, 0, 100)}%`, animationDelay: `${d + 200}ms` }} />
-                      </div>
-                    )}
+              {list.map((s) => (
+                <div key={s.name} className={`rounded-2xl border px-3 py-2.5 ${T.chip}`}>
+                  <div className="flex items-center gap-2 text-sm font-medium">
+                    <Icon name={s.icon} className="h-4 w-4" /> {s.name}
                   </div>
-                );
-              })}
+                </div>
+              ))}
             </div>
           </div>
         ))}
@@ -1010,31 +978,6 @@ export default function Portfolio() {
             </div>
             <h3 className="font-display mt-3 text-3xl font-semibold">{project.title}</h3>
             <p className={`mt-2 text-sm ${T.muted}`}>{project.summary}</p>
-            <div className="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
-              <div className={`rounded-2xl border p-3 ${T.chip}`}><p className="text-xs opacity-60">Role</p>{project.role}</div>
-              <div className={`rounded-2xl border p-3 ${T.chip}`}><p className="text-xs opacity-60">Year</p>{project.year}</div>
-              <div className={`col-span-2 rounded-2xl border p-3 sm:col-span-1 ${T.chip}`}><p className="text-xs opacity-60">Tools</p>{project.tools.join(", ")}</div>
-            </div>
-            {project.sections.map((s) => (
-              <div key={s.heading} className="mt-6">
-                <h4 className="font-display text-lg font-semibold">{s.heading}</h4>
-                <p className={`mt-1 text-sm leading-relaxed ${T.muted}`}>{s.text}</p>
-                {s.image && <img src={s.image} alt={s.heading} loading="lazy" className="mt-3 w-full rounded-2xl" />}
-              </div>
-            ))}
-            {project.gallery.length > 0 && (
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                {project.gallery.map((src, i) => (
-                  <img key={i} src={src} alt={`${project.title} ${i + 1}`} loading="lazy" className="w-full rounded-2xl" />
-                ))}
-              </div>
-            )}
-            {project.link && (
-              <a href={project.link} target="_blank" rel="noreferrer"
-                className={`mt-6 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition ${T.btn}`}>
-                Open full case study <ArrowUpRight className="h-4 w-4" />
-              </a>
-            )}
           </>
         )}
       </Modal>
