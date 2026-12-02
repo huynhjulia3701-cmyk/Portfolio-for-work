@@ -950,7 +950,7 @@ export default function Portfolio() {
             <div className={`rounded-[2rem] border p-8 text-center backdrop-blur-md sm:p-12 ${T.glass}`}>
               <h2 className="font-display text-3xl font-semibold sm:text-4xl">Let's make something flow.</h2>
               <p className={`mx-auto mt-3 max-w-md ${T.muted}`}>Currently seeking UX/UI internship opportunities in Toronto.</p>
-              <a href="/Julia-Huynh-Resume.docx" target="_blank" rel="noreferrer"
+              <a href={`${import.meta.env.BASE_URL}CV.pdf`} target="_blank" rel="noreferrer"
                 className={`mt-6 inline-flex items-center gap-3 rounded-full px-6 py-3 text-sm font-semibold transition ${T.btn}`}>
                 View my Résumé <ArrowUpRight className="h-4 w-4" />
               </a>
