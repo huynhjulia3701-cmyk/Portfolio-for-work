@@ -10,7 +10,6 @@ import focuffsVideo from "./src/Focuffs.mp4";
 import verifaiVideo from "./src/Verifai.mp4";
 import tteVideo from "./src/TTE app.mp4";
 import boardGameVideo from "./3D Board Game.mp4";
-import joyfulStepsVideo from "./joyful steps.mp4";
 
 /* ==========================================================================
    1) EDIT YOUR CONTENT HERE  (you should not need to touch anything below)
@@ -120,7 +119,6 @@ const PROJECTS = [
     colors: ["#fcd4a5", "#f9a8d4", "#c4b5fd", "#fff1e6"],
     icon: "globe",
     image: "",
-    video: joyfulStepsVideo,
   },
   {
     id: "focuffs",
