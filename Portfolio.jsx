@@ -7,6 +7,8 @@ import {
 import profilePhoto from "./Profile Photo.jpeg";
 import yesVideo from "./src/yes-26-demo.mp4";
 import focuffsVideo from "./src/Focuffs.mp4";
+import verifaiVideo from "./src/Verifai.mp4";
+import tteVideo from "./src/TTE app.mp4";
 
 /* ==========================================================================
    1) EDIT YOUR CONTENT HERE  (you should not need to touch anything below)
@@ -70,6 +72,7 @@ const PROJECTS = [
     colors: ["#7dd3fc", "#c4b5fd", "#fdba74", "#e0f2fe"],
     icon: "mobile",
     image: "",
+    video: tteVideo,
   },
   {
     id: "cineplex-redesign",
@@ -102,6 +105,7 @@ const PROJECTS = [
     colors: ["#99f6e4", "#a5b4fc", "#fecdd3", "#f0fdfa"],
     icon: "sparkles",
     image: "",
+    video: verifaiVideo,
   },
   {
     id: "joyful-steps",
@@ -111,6 +115,16 @@ const PROJECTS = [
     summary: "This project focuses on designing a centralized platform for Portuguese folklore communities in Canada, enabling users to discover events, purchase tickets, and engage with cultural activities. It also integrates volunteer coordination and communication features to strengthen community participation and connection.",
     colors: ["#fcd4a5", "#f9a8d4", "#c4b5fd", "#fff1e6"],
     icon: "globe",
+    image: "",
+  },
+  {
+    id: "board-game-3d-design",
+    group: "Side Project",
+    title: "Board Game 3D Design",
+    tags: ["3D Design", "Board Game"],
+    summary: "A 3D design project exploring a board game concept.",
+    colors: ["#93c5fd", "#c4b5fd", "#fcd34d", "#bfdbfe"],
+    icon: "boxes",
     image: "",
   },
   {
@@ -900,27 +914,35 @@ export default function Portfolio() {
                           <Icon name={p.icon} className="h-12 w-12 text-white/80 drop-shadow transition duration-500 group-hover:scale-110" />
                         )}
                       </div>
-                      <div className="mt-4 flex flex-wrap gap-2">
-                        {p.tags.map((t) => (
-                          <span key={t} className={`rounded-full border px-2.5 py-0.5 text-xs ${T.chip}`}>{t}</span>
-                        ))}
+                      <div className="mt-4 max-h-6 overflow-hidden transition-[max-height] duration-300 ease-in-out group-hover:max-h-32 group-focus-within:max-h-32">
+                        <div className="flex flex-nowrap gap-2 group-hover:flex-wrap group-focus-within:flex-wrap">
+                          {p.tags.slice(0, 2).map((t) => (
+                            <span key={t} className={`whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs ${T.chip}`}>{t}</span>
+                          ))}
+                          {p.tags.length > 2 && (
+                            <span className={`whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs group-hover:hidden group-focus-within:hidden ${T.chip}`}>
+                              +{p.tags.length - 2}
+                            </span>
+                          )}
+                          {p.tags.slice(2).map((t) => (
+                            <span key={t} className={`hidden whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs group-hover:inline-flex group-focus-within:inline-flex ${T.chip}`}>{t}</span>
+                          ))}
+                        </div>
                       </div>
-                      <h4 className="font-display mt-3 text-xl font-semibold">{p.title}</h4>
-                      <p className={`mt-1 flex-1 text-sm leading-relaxed line-clamp-3 ${T.muted}`}>{p.summary}</p>
-                      <div aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-4 top-[12.5rem] z-20 min-h-[calc(100%-13.5rem)] rounded-2xl border border-white/10 bg-slate-950 p-4 text-sm leading-relaxed text-white opacity-0 shadow-xl transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
+                      <h4 className="font-display mt-3 h-[3.5rem] text-xl font-semibold line-clamp-2">{p.title}</h4>
+                      <p className={`mt-1 mb-5 flex-1 max-h-[4.875em] overflow-hidden text-sm leading-relaxed line-clamp-3 transition-[max-height] duration-300 ease-in-out group-hover:max-h-[40em] group-hover:line-clamp-none group-focus-within:max-h-[40em] group-focus-within:line-clamp-none ${T.muted}`}>
                         {p.summary}
-                      </div>
+                      </p>
                       {p.inProgress ? (
-                        <span className="mt-4 text-center text-sm font-semibold opacity-70">In progress</span>
+                        <span className="mt-auto py-2.5 text-center text-sm font-semibold opacity-70">In progress</span>
                       ) : p.caseStudyRoute ? (
                         <a href={p.caseStudyRoute}
-                          className={`mt-4 inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition ${T.btn}`}>
+                          className={`mt-auto inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition ${T.btn}`}>
                           View Project <ArrowUpRight className="h-4 w-4" />
                         </a>
                       ) : (
                         <button onClick={() => setProject(p)}
-                          className={`mt-4 inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition ${T.btn}`}>
+                          className={`mt-auto inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition ${T.btn}`}>
                           View Project <ArrowUpRight className="h-4 w-4" />
                         </button>
                       )}

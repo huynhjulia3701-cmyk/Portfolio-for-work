@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { ArrowLeft, MapPin, Sparkles, Wallet, Receipt, Users, WifiOff, MessageCircle } from "lucide-react";
 import CaseStudyShell, { Section, Card, Fig, Hero, goTo } from "./CaseStudyShell";
+import ttePrototype from "../../src/TTE app.mp4";
 
 /* ==========================================================================
    EDIT YOUR CONTENT HERE
@@ -175,7 +176,7 @@ export default function TteCaseStudy() {
 
           <Section id="prototype" title="Prototype" T={T}
             intro="A walkthrough of the main screens: splash, sign-in, diet preferences, home, search and a dish page.">
-            <AutoVideo T={T} src={asset("prototype.mp4")} poster={asset("prototype-poster.jpg")} />
+            <AutoVideo T={T} src={ttePrototype} poster={asset("prototype-poster.jpg")} />
             <p className={`mt-3 text-sm ${T.muted}`}>Plays automatically while in view. Use the controls to pause or scrub.</p>
           </Section>
 
