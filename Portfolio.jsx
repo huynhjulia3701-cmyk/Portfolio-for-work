@@ -119,6 +119,7 @@ const PROJECTS = [
   },
   {
     id: "board-game-3d-design",
+    caseStudyRoute: "#/parcheesi",
     group: "Side Project",
     title: "Board Game 3D Design",
     tags: ["3D Design", "Board Game"],
@@ -141,6 +142,7 @@ const PROJECTS = [
   },
   {
     id: "focuffs",
+    caseStudyRoute: "#/focuffs",
     group: "Side Project",
     title: "Product Design - Focuffs",
     tags: ["Product Design", "In Progress"],
@@ -149,7 +151,6 @@ const PROJECTS = [
     icon: "boxes",
     image: "",
     video: focuffsVideo,
-    inProgress: true,
   },
 ];
 

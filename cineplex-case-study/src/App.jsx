@@ -3,11 +3,15 @@ import Portfolio from "../../Portfolio.jsx";
 import CineplexCaseStudy from "./CineplexCaseStudy";
 import TteCaseStudy from "../../TTE-case-studies/src/TteCaseStudy.jsx";
 import SpeakFlowCaseStudy from "../../speakflow-case-study/src/SpeakFlowCaseStudy.jsx";
+import FocuffsProject from "../../FocuffsProject.jsx";
+import ParcheesiCaseStudy from "../../Parcheesi-CaseStudy/src/pages/ParcheesiCaseStudy.jsx";
 
 const CASE_STUDIES = {
   "#/cineplex": CineplexCaseStudy,
   "#/tte": TteCaseStudy,
   "#/speakflow": SpeakFlowCaseStudy,
+  "#/focuffs": FocuffsProject,
+  "#/parcheesi": ParcheesiCaseStudy,
 };
 
 export default function App() {
