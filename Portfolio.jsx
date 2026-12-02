@@ -60,6 +60,7 @@ const SKILLS = [
 const PROJECTS = [
   {
     id: "time-to-eat",
+    caseStudyRoute: "#/tte",
     group: "Main Project",
     title: "Time To Eat (TTE) App Project",
     tags: ["Market Research", "User Interface", "Prototyping", "App"],
@@ -70,12 +71,24 @@ const PROJECTS = [
   },
   {
     id: "cineplex-redesign",
+    caseStudyRoute: "#/cineplex",
     group: "Main Project",
     title: "Redesign App (UX Case Study)",
     tags: ["User Interface", "UX Research"],
     summary: "Redesigned the Cineplex mobile app by leveraging real-world insights collected directly from moviegoers. Working part-time at Cineplex allowed me to observe user behavior and gather feedback on common frustrations, including cluttered interfaces, unclear booking steps, and difficulty accessing important information like showtimes and seat selection. The project aims to enhance usability, simplify the ticketing flow, and create a more accessible and intuitive experience for a wider range of users.",
     colors: ["#a5f3fc", "#93c5fd", "#f9a8d4", "#ecfeff"],
     icon: "mobile",
+    image: "",
+  },
+  {
+    id: "speakflow",
+    caseStudyRoute: "#/speakflow",
+    group: "Main Project",
+    title: "SpeakFlow - AI-Powered Live Transcript Interface for Language Learning",
+    tags: ["AI", "Language Learning"],
+    summary: "Description coming soon.",
+    colors: ["#6ee7b7", "#67e8f9", "#a5b4fc", "#ecfdf5"],
+    icon: "sparkles",
     image: "",
   },
   {
@@ -468,7 +481,7 @@ function drawFish(ctx, f, pal, dark, time) {
   });
 }
 
-function PiscesBackground({ dark }) {
+export function PiscesBackground({ dark }) {
   const canvasRef = useRef(null);
   const darkRef = useRef(dark);
   useEffect(() => { darkRef.current = dark; }, [dark]);
@@ -888,6 +901,11 @@ export default function Portfolio() {
                       </div>
                       {p.inProgress ? (
                         <span className="mt-4 text-center text-sm font-semibold opacity-70">In progress</span>
+                      ) : p.caseStudyRoute ? (
+                        <a href={p.caseStudyRoute}
+                          className={`mt-4 inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition ${T.btn}`}>
+                          View Project <ArrowUpRight className="h-4 w-4" />
+                        </a>
                       ) : (
                         <button onClick={() => setProject(p)}
                           className={`mt-4 inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition ${T.btn}`}>
