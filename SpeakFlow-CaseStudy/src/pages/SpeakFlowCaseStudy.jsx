@@ -1,6 +1,7 @@
 import React from "react";
 import {
   ArrowLeft,
+  ArrowUpRight,
   Mic,
   Languages,
   Highlighter,
@@ -113,34 +114,52 @@ const REQUIREMENTS = [
 
 const MOCKUPS = [
   {
+    id: "live-transcript",
+    tab: "Live Transcript",
     src: "mockup-live-transcript.png",
     alt: "SpeakFlow live transcription and grammar highlight interface",
-    caption: "Live Session & Grammar Highlight — Real-time speech capture paired with automatic keyword and grammar emphasis.",
+    title: "Live Session & Grammar Highlight",
+    text: "Real-time speech capture paired with automatic keyword and grammar emphasis.",
   },
   {
+    id: "highlight-note",
+    tab: "Explain & Add Note",
     src: "mockup-highlight-note.png",
     alt: "SpeakFlow inline word selection toolbar for highlight, color, and note",
-    caption: "Explain Words & Add Note — Highlight any phrase directly in the transcript to translate or attach a timestamped note.",
+    title: "Explain Words & Add Note",
+    text: "Highlight any phrase directly in the transcript to translate or attach a timestamped note.",
   },
   {
+    id: "note-editing",
+    tab: "Note Editing",
     src: "mockup-note-editing.png",
     alt: "SpeakFlow structured teaching note management sidebar",
-    caption: "Note Editing & Structured Support — Organize vocabulary, grammar rules, and homework alongside the live transcript.",
+    title: "Note Editing & Structured Support",
+    text: "Organize vocabulary, grammar rules, and homework alongside the live transcript.",
   },
   {
+    id: "bilingual",
+    tab: "Bilingual",
     src: "mockup-bilingual.png",
     alt: "SpeakFlow bilingual translation mode showing English and Vietnamese",
-    caption: "Bilingual Translate Mode — View real-time transcription in both the spoken language (EN) and learner's native language (VN).",
+    title: "Bilingual Translate Mode",
+    text: "View real-time transcription in both the spoken language (EN) and learner's native language (VN).",
   },
   {
+    id: "vocabulary",
+    tab: "Vocabulary",
     src: "mockup-vocabulary.png",
     alt: "SpeakFlow dictionary and phonetic pronunciation panel",
-    caption: "Vocabulary & Definition Panel — Instant UK/US phonetic transcriptions, definitions, and example usage without leaving the screen.",
+    title: "Vocabulary & Definition Panel",
+    text: "Instant UK/US phonetic transcriptions, definitions, and example usage without leaving the screen.",
   },
   {
+    id: "summary",
+    tab: "Summary",
     src: "mockup-summary.png",
     alt: "SpeakFlow session summary and PDF note export view",
-    caption: "Saved Notes & Session Summary — Review extracted key vocabulary and export structured study notes to PDF.",
+    title: "Saved Notes & Session Summary",
+    text: "Review extracted key vocabulary and export structured study notes to PDF.",
   },
 ];
 
@@ -180,6 +199,9 @@ const TECH_STACK = [
    ========================================================================== */
 
 export default function SpeakFlowCaseStudy() {
+  const [mock, setMock] = React.useState(0);
+  const m = MOCKUPS[mock];
+
   return (
     <CaseStudyShell meta={META} nav={NAV}>
       {({ T, onZoom, back }) => (
@@ -377,17 +399,27 @@ export default function SpeakFlowCaseStudy() {
           </Section>
 
           {/* 07 HIGH-FIDELITY UI MOCKUPS */}
-          <Section
-            id="mockups"
-            title="Interactive UI mockups"
-            T={T}
-            intro="Click any screen to inspect the typography, color hierarchy, and interactive study tools in detail."
-          >
-            <div className="grid gap-4 md:grid-cols-2">
-              {MOCKUPS.map((m) => (
-                <Fig key={m.src} T={T} onZoom={onZoom} src={asset(m.src)} alt={m.alt} caption={m.caption} />
+          <Section id="mockups" title="Mockups" T={T}
+            intro="Six screens from the interactive prototype. Pick a screen below, and click the image to enlarge it.">
+            <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1" role="tablist">
+              {MOCKUPS.map((x, i) => (
+                <button key={x.id} role="tab" aria-selected={mock === i} onClick={() => setMock(i)}
+                  className={`shrink-0 rounded-full border px-4 py-1.5 text-sm font-semibold backdrop-blur-md transition ${mock === i ? `${T.btn} ${T.onBtn} border-transparent` : T.ghost}`}>
+                  {x.tab}
+                </button>
               ))}
             </div>
+            <div key={m.id} className="fade-in mt-5">
+              <Fig T={T} onZoom={onZoom} src={asset(m.src)} alt={m.alt} />
+              <div className="mt-5 max-w-2xl">
+                <h3 className="font-display text-2xl font-semibold">{m.title}</h3>
+                <p className={`mt-2 leading-relaxed ${T.muted}`}>{m.text}</p>
+              </div>
+            </div>
+            <a href={META.figmaUrl} target="_blank" rel="noreferrer"
+              className={`mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition ${T.btn}`}>
+              Open the prototype in Figma <ArrowUpRight className="h-4 w-4" />
+            </a>
           </Section>
 
           {/* 08 BUSINESS & IMPLEMENTATION */}

@@ -9,8 +9,9 @@ import yesVideo from "./src/yes-26-demo.mp4";
 import focuffsVideo from "./src/Focuffs.mp4";
 import verifaiVideo from "./src/Verifai.mp4";
 import tteVideo from "./src/TTE app.mp4";
-import boardGameVideo from "./3D Board Game.mp4";
-import joyfulStepsVideo from "./JoyfulSteps.mp4";
+import boardGameVideo from "./src/3D Board Game.mp4";
+import joyfulStepsVideo from "./src/JoyfulSteps.mp4";
+import speakFlowVideo from "./src/SpeakFlow.mp4";
 
 /* ==========================================================================
    1) EDIT YOUR CONTENT HERE  (you should not need to touch anything below)
@@ -97,6 +98,7 @@ const PROJECTS = [
     colors: ["#6ee7b7", "#67e8f9", "#a5b4fc", "#ecfdf5"],
     icon: "sparkles",
     image: "",
+    video: speakFlowVideo,
   },
   {
     id: "verifai",
