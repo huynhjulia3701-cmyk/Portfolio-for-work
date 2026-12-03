@@ -336,7 +336,7 @@ export default function VerifaiCaseStudy() {
               <Fig
                 T={T}
                 onZoom={onZoom}
-                src={asset("sitemap.png")}
+                src={asset("Sitemap 1.png")}
                 alt="VERIFAI full information architecture site map"
                 caption="Complete Site Map — Connecting Onboarding, Home Feed, Post Creation, Discussion Forum, Gamified Learning, and Profile/Notifications."
               />
